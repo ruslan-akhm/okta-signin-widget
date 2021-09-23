@@ -40,12 +40,12 @@ $enroll-content-spacing: 15px;
 
   .enroll-factor-description {
     overflow: hidden;
+    width: 100%;
   }
 
   .enroll-factor-label {
     display: flex;
     justify-content: space-between;
-    min-width: 250px;
   }
 
   .enroll-factor-button {
