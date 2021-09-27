@@ -27,6 +27,7 @@ export default FormController.extend({
 
     initialize: function() {
       const rememberDevice = FactorUtil.getRememberDeviceValue(this.appState);
+
       // set the initial value for remember device (Cannot do this while defining the
       // local property because this.settings would not be initialized there yet).
       this.set('rememberDevice', rememberDevice);
@@ -78,14 +79,14 @@ export default FormController.extend({
     const saveText = loc('mfa.challenge.verify', 'login');
     let subtitle = loc('verify.customFactor.subtitle', 'login', [vendorName]);
 
-    if (!this.settings.get('features.skipIdpFactorVerificationBtn')) {
+    if (this.settings.get('features.skipIdpFactorVerificationBtn')) {
       subtitle = loc('verify.customFactor.subtitle.redirect', 'login', [vendorName]);
-    }
 
-    this.listenTo(this.model, 'error', () => {
-      subtitle = loc('verify.customFactor.subtitle', 'login', [vendorName]);
-      this.$('.o-form-explain').text(subtitle);
-    });
+      this.listenTo(this.model, 'error', () => {
+        subtitle = loc('verify.customFactor.subtitle', 'login', [vendorName]);
+        this.$('.o-form-explain').text(subtitle);
+      });
+    }
 
     return {
       autoSave: true,
@@ -156,11 +157,13 @@ export default FormController.extend({
     this.model.set('provider', this.options.provider);
     this.model.set('factorType', this.options.factorType);
 
-    this.listenTo(this.model, 'error', () => {
-      this.$('.okta-waiting-spinner').hide();
-      // this.$('.o-form-button-bar').show();
-      //TODO (Investigate): clicking the btn after redirect fails results in error
-    });
+    if (this.settings.get('features.skipIdpFactorVerificationBtn')) {
+      this.listenTo(this.model, 'error', () => {
+        this.$('.okta-waiting-spinner').hide();
+        this.$('.o-form-button-bar').show();
+      });
+    }
+
     this.addFooter(FooterMFA);
   },
 });
