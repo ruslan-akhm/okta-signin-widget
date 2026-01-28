@@ -63,6 +63,13 @@ const Body = BaseFormWithPolling.extend(Object.assign(
       const isFormPolling = !!this.polling;
       this.stopPolling();
 
+      // Check for errors without responseJSON - these indicate network/session issues
+      // and we should not restart polling to avoid repeated "unexpected internal error" messages
+      if (!error.responseJSON) {
+        // Do NOT resume polling since this is likely a network or session error
+        return;
+      }
+
       if (error.responseJSON?.errorSummaryKeys?.includes('idx.session.expired')) {
         // Do NOT resume polling since session is invalid and polling is already stopped
         return;
