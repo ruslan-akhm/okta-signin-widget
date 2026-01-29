@@ -63,6 +63,7 @@ import ChallengeWebauthnView from './views/webauthn/ChallengeWebauthnView';
 // email
 import EnrollAuthenticatorEmailView from './views/email/EnrollAuthenticatorEmailView';
 import ChallengeAuthenticatorEmailView from './views/email/ChallengeAuthenticatorEmailView';
+import ChallengeAuthenticatorDataEmailView from './views/email/ChallengeAuthenticatorDataEmailView';
 
 // app (okta verify)
 import EnrollPollOktaVerifyView from './views/ov/EnrollPollOktaVerifyView';
@@ -228,6 +229,7 @@ const VIEWS_MAPPING = {
     [AUTHENTICATOR_KEY.CUSTOM_APP]: ChallengeCustomAppResendPushView,
   },
   [RemediationForms.AUTHENTICATOR_VERIFICATION_DATA]: {
+    [AUTHENTICATOR_KEY.EMAIL]: ChallengeAuthenticatorDataEmailView,
     [AUTHENTICATOR_KEY.PHONE]: ChallengeAuthenticatorDataPhoneView,
     [AUTHENTICATOR_KEY.OV]: ChallengeAuthenticatorDataOktaVerifyView
   },
